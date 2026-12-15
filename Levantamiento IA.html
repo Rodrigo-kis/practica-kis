@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levantamiento IA</title>
+<meta name="claude:search" content="Formulario de levantamiento para empresas que quieren usar inteligencia artificial. La empresa responde preguntas sencillas sobre su objetivo, usuarios, información y forma de trabajo, y al final recibe una orientación: prompting, RAG, ajuste fino, agente o una combinación. Cuestionario por etapas con preguntas que se abren según las respuestas, con una cabecera azul marino, tarjetas blancas y una barra de avance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: profesional y sereno, como el levantamiento de Business Central.
+   IDEA: un levantamiento por etapas: cabecera azul marino, tarjeta de preguntas y tarjeta de avance.
+   PICTURE: el formulario mismo, con la ruta de etapas en chips y la barra de avance.
+   COLOUR/TYPE: fondo gris azulado, azul marino, azul de acción; Manrope títulos, DM Sans texto.
+   LAYOUT: una columna centrada de hasta 900px bajo la cabecera ancha. */
+:root{color-scheme:light;--bg:#f1f5f8;--ink:#142c41;--mute:#4b6071;--soft:#8a989d;--line:#d9e4ed;--card:#fff;--navy:#0f2f4d;--blue:#145989;--sky:#e8f3fb;--red:#dc1006;--chip:#eef2f6}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,"DM Sans",sans-serif;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.eye{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{background:#fff;border-bottom:1px solid var(--line)}
+.hd .in{max-width:1200px;margin:0 auto;padding:18px max(4vw,16px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.logo{font:700 18px Manrope,sans-serif;color:var(--navy)}
+.logo span{font:500 15px "DM Sans",sans-serif;color:var(--mute);margin-left:10px}
+.hd nav{font-weight:600;font-size:15px;color:var(--blue)}
+.hero{max-width:1200px;margin:36px auto 0;padding:0 max(2vw,12px)}
+.hero .box{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:22px;padding:clamp(32px,5vw,56px) clamp(24px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero .box::before,.hero .box::after{content:"";position:absolute;border-radius:50%;border:42px solid rgba(255,255,255,.05);width:420px;height:420px;right:6%;top:-260px}
+.hero .box::after{border-width:1px;width:300px;height:300px;right:13%;top:-200px;border-color:rgba(255,255,255,.12)}
+.hero .eye{color:#a9cdea}
+.hero h1{font-size:clamp(32px,4.6vw,48px);line-height:1.08;margin:14px 0 16px;position:relative}
+.hero p.l{margin:0;color:#d5e3ef;max-width:60ch;position:relative}
+.side{border-left:1px solid rgba(255,255,255,.25);padding-left:28px;display:grid;gap:12px;font-size:14px;color:#d5e3ef;position:relative}
+.side b{font:700 13px "DM Sans";letter-spacing:.12em;color:#a9cdea}
+.side i{display:block;width:36px;height:1px;background:rgba(255,255,255,.35)}
+@media(max-width:700px){.hero .box{grid-template-columns:1fr}.side{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.25);padding-top:18px}}
+</style>
+<header class="hd"><div class="in"><div class="logo">Levantamiento IA<span>Diagnóstico de inteligencia artificial</span></div><nav>Formulario de levantamiento</nav></div></header>
+<section class="hero"><div class="box">
+  <div><p class="eye">Levantamiento inicial</p>
+  <h1>¿Qué tipo de inteligencia artificial necesita tu empresa?</h1>
+  <p class="l">Este formulario reúne lo que tu empresa quiere lograr y cómo trabaja hoy, para orientar cómo implementar la IA. Algunas preguntas de detalle aparecen según tus respuestas.</p></div>
+  <div class="side"><b>01</b><span>Diagnóstico de IA</span><i></i><span>Levantamiento inicial</span></div>
+</div></section>
+
+<style>
+.main{max-width:900px;margin:28px auto 0;padding:0 max(3vw,12px) 40px;display:grid;gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,28px);box-shadow:0 10px 30px rgba(20,44,65,.06)}
+.chead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:22px}
+.chead h2{font-size:22px;margin-top:6px}
+.pill{font-size:13px;color:var(--mute);background:var(--chip);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.q{display:grid;gap:8px;margin:0 0 22px;padding:0;border:0}
+.q:last-of-type{margin-bottom:4px}
+.q>span,.q legend{font-weight:600;font-size:15px;padding:0;margin-bottom:2px}
+.q small{display:block;color:var(--mute);font-size:14px;font-weight:400;margin-top:2px}
+.req{color:var(--red)}
+input[type=text],input[type=email],textarea{font:16px "DM Sans",sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 14px;width:100%;min-height:48px}
+input::placeholder,textarea::placeholder{color:var(--soft)}
+textarea{min-height:100px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--sky)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:9px;cursor:pointer;min-height:48px;background:#fff;font-size:15px}
+.opt:hover{border-color:#b7cadb}
+.opt:has(input:checked){border-color:var(--blue);background:var(--sky)}
+.opt:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.opt input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--blue);flex:none}
+.new{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+</style>
+<main class="main">
+  <section class="card" id="form" aria-live="polite"></section>
+
+<style>
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 0 18px}
+.bar i{display:block;height:100%;background:#1677b8;border-radius:4px;width:0;transition:width .3s}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.chips button{flex:none;display:flex;align-items:center;gap:8px;font:500 14px "DM Sans",sans-serif;color:var(--soft);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;min-height:40px;cursor:default;scroll-snap-align:start}
+.chips b{width:24px;height:24px;border-radius:50%;background:#dfe6ed;color:var(--mute);display:grid;place-items:center;font-size:12px}
+.chips .done{color:var(--ink);cursor:pointer;background:#fff}
+.chips .done b{background:var(--sky);color:var(--blue)}
+.chips .on{color:var(--ink);font-weight:700;border-color:var(--blue);background:#fff}
+.chips .on b{background:var(--navy);color:#fff}
+.chips button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.msg{margin:14px 0 0;font-size:15px;color:var(--mute);padding-bottom:16px;border-bottom:1px solid var(--line)}
+.msg.err{color:var(--red);font-weight:500}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:18px}
+.btn{font:700 15px "DM Sans",sans-serif;min-height:46px;padding:0 20px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;margin-left:auto}
+.btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.btn[hidden]{display:none}
+</style>
+  <section class="card" id="prog">
+    <div class="chead"><div><p class="eye">Tu avance</p><h2 id="ptitle">Datos de contacto</h2></div><span class="pill" id="pnum">Etapa 1 de 7</span></div>
+    <div class="bar" role="progressbar" aria-label="Avance del cuestionario"><i id="bar"></i></div>
+    <nav class="chips" id="steps" aria-label="Etapas del cuestionario"></nav>
+    <p class="msg" id="msg">Completa los datos de la empresa para comenzar.</p>
+    <div class="nav"><button type="button" class="btn" id="back" hidden>← Anterior</button><button type="button" class="btn pri" id="next">Continuar →</button></div>
+  </section>
+</main>
+
+<style>
+.combo{background:var(--navy);color:#fff;border-radius:14px;padding:22px 24px;margin-bottom:20px}
+.combo .eye{color:#a9cdea}
+.combo .v{font:700 clamp(26px,4vw,36px)/1.15 Manrope,sans-serif;margin-top:8px}
+.tech{display:grid;gap:12px;margin-bottom:22px}
+.tc{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:18px 20px}
+.tc h3{font-size:19px}
+.tc p{margin:4px 0 10px;color:var(--mute)}
+.tc ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.no h3{font-size:17px;margin-bottom:10px}
+.no ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.no li{padding:12px 14px;background:var(--chip);border-radius:9px;color:var(--mute);font-size:15px}
+.no li strong{color:var(--ink)}
+footer{max-width:1200px;margin:0 auto;padding:20px max(2vw,12px) 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+</style>
+<footer>Levantamiento de necesidades de inteligencia artificial</footer>
+
+<script>
+{
+const ERP='Un sistema de gestión o base de datos (ERP, CRM u otro)';
+const AUTO='Realizar tareas o procesos de forma automática';
+const S=[
+ {t:'Datos de contacto',e:'Datos de contacto',h:'Empresa y referente',p:'Empresa y correo son obligatorios',m:'Completa los datos de la empresa para comenzar.',q:[
+  {id:'empresa',k:'text',l:'Nombre de la empresa',r:1,ph:'Ej.: Comercial Andina Ltda.'},
+  {id:'contacto',k:'text',l:'Persona de contacto',ph:'Nombre y apellido'},
+  {id:'correo',k:'email',l:'Correo electrónico',r:1,ph:'nombre@empresa.cl'},
+  {id:'rubro',k:'text',l:'¿A qué se dedica la empresa?',ph:'Ej.: retail, salud, logística, servicios financieros'}]},
+ {t:'Objetivo',e:'Objetivo',h:'Lo que quieren lograr',m:'Cuéntanos qué esperan de la inteligencia artificial.',q:[
+  {id:'objetivo',k:'area',l:'¿Qué te gustaría que la inteligencia artificial hiciera por tu empresa?',r:1,ph:'Ej.: responder las consultas de clientes sobre el estado de sus pedidos.',h:'Explícalo con tus palabras, como se lo contarías a un colega.'},
+  {id:'tipo',k:'check',l:'¿Qué tipo de trabajo haría la IA?',h:'Puedes marcar más de una opción.',o:['Responder preguntas','Redactar o resumir textos','Analizar información y sacar conclusiones','Revisar documentos y sacar datos de ellos (por ejemplo, de facturas o contratos)',AUTO]}]},
+ {t:'Usuarios',e:'Usuarios',h:'Quiénes la usarán',m:'Indica quiénes usarán la herramienta.',q:[
+  {id:'quienes',k:'radio',l:'¿Quiénes usarán la herramienta de IA?',r:1,o:['Personas de mi empresa','Mis clientes','Ambos']},
+  {id:'cuantos',k:'radio',l:'¿Cuántas personas la usarían?',r:1,o:['Entre 1 y 10','Entre 11 y 50','Entre 51 y 500','Más de 500']},
+  {id:'porque',k:'area',l:'¿Por qué la necesitan? ¿Qué problema tienen hoy sin ella?',ph:'Ej.: el equipo de soporte no alcanza a responder todas las consultas a tiempo.'}]},
+ {t:'Información',e:'Información',h:'Lo que la IA debe conocer',m:'Algunas preguntas aparecen según tu primera respuesta.',q:[
+  {id:'usaInfo',k:'radio',l:'Para hacer su trabajo, ¿la IA tendría que conocer información de tu empresa?',r:1,h:'Por ejemplo: productos, precios, procedimientos, contratos o datos de clientes.',o:['Sí, necesita conocer información de mi empresa','No, le basta con conocimiento general','No estoy seguro']},
+  {id:'fuentes',k:'check',l:'¿Dónde está guardada hoy esa información?',h:'Puedes marcar más de una opción.',o:['Documentos, manuales o políticas','Planillas Excel',ERP,'Correos o chats','Nuestra página web'],w:a=>info(a)},
+  {id:'volumen',k:'radio',l:'Aproximadamente, ¿cuánta información es?',r:1,o:['Poca: cabe en un par de documentos','Mediana: decenas de documentos','Mucha: cientos o miles de documentos'],w:a=>info(a)},
+  {id:'cambio',k:'radio',l:'¿Cada cuánto se actualiza esa información?',r:1,o:['Casi nunca se actualiza','Se actualiza cada mes','Se actualiza cada semana','Se actualiza todos los días o en el momento'],w:a=>info(a)},
+  {id:'citar',k:'radio',l:'Cuando la IA responda, ¿debe indicar en qué documento o fuente se basó?',o:['Sí, debe indicar la fuente','No es necesario'],w:a=>info(a)}]},
+ {t:'Tareas',e:'Tareas',h:'Lo que la IA debe hacer',m:'Indica si la IA solo responde o también realiza tareas.',q:[
+  {id:'hace',k:'radio',l:'Además de responder, ¿la IA tendría que realizar tareas por su cuenta en tus sistemas?',r:1,o:['No, solo responder o entregar textos','Sí, también realizar tareas (registrar datos, enviar correos, actualizar pedidos, agendar)']},
+  {id:'acciones',k:'area',l:'¿Qué tareas debería realizar?',ph:'Ej.: crear un ticket de soporte y enviar un correo al cliente con el número.',w:a=>a.hace===Q.hace.o[1]},
+  {id:'sistemas',k:'radio',l:'¿En cuántos programas o sistemas tendría que hacer esas tareas?',h:'Por ejemplo: correo, ERP, CRM, planillas.',o:['Uno','Dos o tres','Más de tres'],w:a=>a.hace===Q.hace.o[1]},
+  {id:'pasos',k:'radio',l:'¿Cómo son esas tareas?',o:['Simples: siempre los mismos pasos','Variables: varios pasos y hay que decidir qué hacer en cada caso'],w:a=>a.hace===Q.hace.o[1]}]},
+ {t:'Formato',e:'Formato de respuesta',h:'Cómo debe escribir la IA',m:'Cuéntanos si las respuestas necesitan un formato especial.',q:[
+  {id:'estilo',k:'radio',l:'¿Las respuestas deben tener un lenguaje o formato muy particular de tu rubro?',r:1,h:'Por ejemplo: informes técnicos con una estructura fija o términos legales precisos.',o:['Sí, y hoy la IA no logra imitarlo','No, basta con un lenguaje claro y profesional']},
+  {id:'ejemplos',k:'radio',l:'¿Tienen textos anteriores bien hechos que sirvan de ejemplo?',o:['Sí, cientos o miles','Algunos','No'],w:a=>a.estilo===Q.estilo.o[0]},
+  {id:'repite',k:'radio',l:'¿Cada cuánto escriben ese tipo de textos?',o:['Muchas veces al día, siempre con el mismo formato','De vez en cuando'],w:a=>a.estilo===Q.estilo.o[0]}]},
+ {t:'Situación actual',e:'Situación actual',h:'Cómo trabajan hoy',m:'Último paso: al continuar verás tu orientación.',q:[
+  {id:'hoy',k:'area',l:'Hoy, sin IA, ¿cómo realizan esta tarea?',r:1,ph:'Ej.: dos personas revisan el correo y responden a mano; toma cerca de un día.',h:'Quién la hace, con qué herramientas y cuánto tiempo les toma.'},
+  {id:'exito',k:'area',l:'¿Qué resultado concreto esperan lograr con la IA?',ph:'Ej.: responder las consultas en minutos en vez de un día.',h:'Algo que puedan medir o notar en el día a día.'}]}
+];
+const Q={};S.forEach(s=>s.q.forEach(q=>Q[q.id]=q));
+function info(a){return !!a.usaInfo&&a.usaInfo!==Q.usaInfo.o[1]}
+const KEY='levantamiento-ia-v2';
+let A={},cur=0,max=0,shown=new Set();
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){A=s.A||{};cur=s.cur||0;max=s.max||0}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({A,cur,max}))}catch(e){}};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vis=s=>S[s].q.filter(q=>!q.w||q.w(A));
+const $=id=>document.getElementById(id),F=$('form'),MSG=$('msg');
+
+function field(q){
+  const lab=`${esc(q.l)}${q.r?' <span class="req" aria-hidden="true">*</span>':''}${q.h?`<small>${esc(q.h)}</small>`:''}`;
+  const nw=shown.has(q.id)?'':' new',ph=q.ph?` placeholder="${esc(q.ph)}"`:'';
+  if(q.k==='text'||q.k==='email')return`<label class="q${nw}"><span>${lab}</span><input type="${q.k}" id="${q.id}" name="${q.id}" value="${esc(A[q.id])}"${ph} autocomplete="${q.k==='email'?'email':'off'}"></label>`;
+  if(q.k==='area')return`<label class="q${nw}"><span>${lab}</span><textarea id="${q.id}" name="${q.id}"${ph}>${esc(A[q.id])}</textarea></label>`;
+  const t=q.k==='check'?'checkbox':'radio',val=A[q.id];
+  return`<fieldset class="q${nw}" id="${q.id}"><legend>${lab}</legend><div class="opts">${q.o.map(o=>{
+    const on=t==='radio'?val===o:(val||[]).includes(o);
+    return`<label class="opt"><input type="${t}" name="${q.id}" value="${esc(o)}"${on?' checked':''}><span>${esc(o)}</span></label>`}).join('')}</div></fieldset>`;
+}
+function route(){
+  const fin=cur>=S.length;
+  $('steps').innerHTML=S.map((s,i)=>{const d=i<cur||i<max;return`<button type="button" data-go="${i}" class="${i===cur?'on':d?'done':''}"${d||i===cur?'':' disabled'}><b>${d&&i!==cur?'✓':i+1}</b>${esc(s.t)}</button>`}).join('');
+  $('bar').style.width=(fin?100:Math.round((cur+1)/(S.length+1)*100))+'%';
+  $('ptitle').textContent=fin?'Orientación lista':S[cur].t;
+  $('pnum').textContent=fin?'Completado':`Etapa ${cur+1} de ${S.length}`;
+  MSG.className='msg';MSG.textContent=fin?'Puedes volver a cualquier etapa para revisar tus respuestas.':S[cur].m;
+  $('back').hidden=!cur||fin;
+  $('next').textContent=fin?'Responder de nuevo':cur===S.length-1?'Ver mi orientación →':'Continuar →';
+  const on=$('steps').querySelector('.on');on&&on.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function step(){
+  if(cur>=S.length)return result();
+  const s=S[cur],qs=vis(cur);
+  F.innerHTML=`<div class="chead"><div><p class="eye">${esc(s.e)}</p><h2>${esc(s.h)}</h2></div>${s.p?`<span class="pill">${esc(s.p)}</span>`:''}</div>${qs.map(field).join('')}`;
+  qs.forEach(q=>shown.add(q.id));route();
+}
+function missing(){
+  return vis(cur).filter(q=>{if(!q.r)return false;const v=A[q.id];
+    if(q.k==='email')return!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v||'');
+    return!(Array.isArray(v)?v.length:String(v||'').trim())});
+}
+F.addEventListener('input',e=>{const el=e.target,q=Q[el.name];if(!q)return;
+  const before=vis(cur).map(x=>x.id).join();
+  A[q.id]=q.k==='check'?[...F.querySelectorAll(`input[name="${q.id}"]:checked`)].map(i=>i.value):el.value;
+  save();
+  if(vis(cur).map(x=>x.id).join()!==before){const y=scrollY;step();scrollTo(0,y);
+    const f=F.querySelector(`input[name="${q.id}"][value="${CSS.escape(el.value)}"]`);f&&f.focus({preventScroll:true})}
+});
+const go=n=>{cur=n;max=Math.max(max,cur);save();step();F.scrollIntoView({block:'start',behavior:'smooth'})};
+$('next').addEventListener('click',()=>{
+  if(cur>=S.length){A={};max=0;shown.clear();return go(0)}
+  const m=missing();
+  if(m.length){MSG.className='msg err';MSG.textContent='Falta responder: '+m.map(q=>q.l).join(' · ');const el=$(m[0].id);el&&el.scrollIntoView({block:'center',behavior:'smooth'});return}
+  go(cur+1)});
+$('back').addEventListener('click',()=>go(cur-1));
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button.done');if(b)go(+b.dataset.go)});
+
+const T={p:['Prompting','Instrucciones bien diseñadas para que la IA responda como necesitas.'],r:['RAG','La IA busca en tus documentos y datos antes de responder.'],f:['Ajuste fino','Se entrena un modelo con tus ejemplos para que escriba a tu manera.'],a:['Agente','La IA usa tus sistemas para realizar tareas, paso a paso.']};
+function decide(){
+  const g=id=>Q[id].o.indexOf(A[id]);
+  const inf=info(A),vol=g('volumen'),cam=g('cambio'),cit=g('citar')===0,fu=A.fuentes||[];
+  const R={p:[],r:[],f:[],a:[]},no={};
+  if(inf&&(vol>=1||cam>=1||cit)){
+    if(vol>=1)R.r.push(`Tienes ${vol===2?'cientos o miles de documentos':'decenas de documentos'}: es más de lo que cabe en unas instrucciones.`);
+    if(cam>=1)R.r.push(`Tu información ${A.cambio.toLowerCase()}: la IA consultará siempre la versión vigente, sin tener que reentrenar nada.`);
+    if(cit)R.r.push('Necesitas que cada respuesta indique en qué fuente se basó.');
+  }else no.r=inf?'Tu información es poca y casi no cambia, así que cabe directamente en las instrucciones.':'La IA no necesita consultar información propia de tu empresa.';
+  const act=g('hace')===1,vivo=inf&&fu.includes(ERP)&&cam===3,auto=(A.tipo||[]).includes(AUTO);
+  if(act)R.a.push('Además de responder, debe realizar tareas en tus sistemas'+(A.acciones&&A.acciones.trim()?': '+A.acciones.trim().replace(/\.$/,'')+'.':'.'));
+  if(act&&g('pasos')===1)R.a.push('Las tareas tienen varios pasos y hay que decidir qué hacer en cada caso.');
+  if(act&&g('sistemas')>=1)R.a.push('Debe trabajar en '+A.sistemas.toLowerCase()+' programas o sistemas.');
+  if(vivo)R.a.push('Necesita consultar los datos de tus sistemas en el momento, no una copia.');
+  if(auto&&!act)R.a.push('Quieres automatizar tareas o procesos, no solo obtener textos.');
+  if(!R.a.length)no.a='Solo necesita responder; no tiene que realizar tareas en tus sistemas.';
+  const sty=g('estilo')===0;
+  if(sty&&g('ejemplos')===0&&g('repite')===0){R.f.push('Necesitas un formato muy propio de tu rubro, tienes cientos de ejemplos bien hechos y escriben esos textos muchas veces al día.');if(R.r.length)R.f.push('El ajuste fino enseña la forma de escribir; la información que cambia la sigue aportando RAG.')}
+  else no.f=sty?'Con algunos buenos ejemplos dentro de las instrucciones se logra el formato que buscas.':'Un lenguaje claro y profesional se logra con buenas instrucciones, sin entrenar un modelo.';
+  R.p.push('Es la base de cualquier solución: definir el rol, el tono, los límites y el formato de cada respuesta.');
+  if(inf&&!R.r.length)R.p.push('Tu información es poca y casi no cambia, así que puede ir directamente dentro de las instrucciones.');
+  if(sty&&!R.f.length)R.p.push('Para lograr el formato de tu rubro, incluye ejemplos de respuestas bien hechas dentro de las instrucciones.');
+  if(!R.r.length&&!R.a.length&&!R.f.length)R.p.push('Con lo que describes, no hace falta construir nada más complejo.');
+  return{use:['p','r','f','a'].filter(k=>R[k].length),R,no};
+}
+function result(){
+  const {use,R,no}=decide();
+  F.innerHTML=`<div class="chead"><div><p class="eye">Resultado</p><h2>Tu orientación inicial</h2></div><span class="pill">Orientación, no diseño final</span></div>
+  <div class="combo"><p class="eye">Recomendación${A.empresa?' para '+esc(A.empresa):''}</p><div class="v">${use.map(k=>T[k][0]).join(' + ')}</div></div>
+  <div class="tech">${use.map(k=>`<article class="tc"><h3>${T[k][0]}</h3><p>${T[k][1]}</p><ul>${R[k].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div>
+  ${Object.keys(no).length?`<div class="no"><h3>Por ahora no necesitas</h3><ul>${['r','f','a'].filter(k=>no[k]).map(k=>`<li><strong>${T[k][0]}.</strong> ${esc(no[k])}</li>`).join('')}</ul></div>`:''}`;
+  route();
+}
+step();
+}
+</script>
+</body>
+</html>
